@@ -2,9 +2,17 @@ output "public_ip_prefix_lookup_id" {
   description = "Map of id values across all public_ip_prefix_lookup, keyed the same as var.public_ip_prefix_lookup"
   value       = { for k, v in data.azurerm_public_ip_prefix.public_ip_prefix_lookup : k => v.id if v.id != null && length(v.id) > 0 }
 }
+output "public_ip_prefix_lookup_custom_ip_prefix_id" {
+  description = "Map of custom_ip_prefix_id values across all public_ip_prefix_lookup, keyed the same as var.public_ip_prefix_lookup"
+  value       = { for k, v in data.azurerm_public_ip_prefix.public_ip_prefix_lookup : k => v.custom_ip_prefix_id if v.custom_ip_prefix_id != null && length(v.custom_ip_prefix_id) > 0 }
+}
 output "public_ip_prefix_lookup_ip_prefix" {
   description = "Map of ip_prefix values across all public_ip_prefix_lookup, keyed the same as var.public_ip_prefix_lookup"
   value       = { for k, v in data.azurerm_public_ip_prefix.public_ip_prefix_lookup : k => v.ip_prefix if v.ip_prefix != null && length(v.ip_prefix) > 0 }
+}
+output "public_ip_prefix_lookup_ip_version" {
+  description = "Map of ip_version values across all public_ip_prefix_lookup, keyed the same as var.public_ip_prefix_lookup"
+  value       = { for k, v in data.azurerm_public_ip_prefix.public_ip_prefix_lookup : k => v.ip_version if v.ip_version != null && length(v.ip_version) > 0 }
 }
 output "public_ip_prefix_lookup_location" {
   description = "Map of location values across all public_ip_prefix_lookup, keyed the same as var.public_ip_prefix_lookup"
